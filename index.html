@@ -1,120 +1,58 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d14">
-<title>CAVENTIS MARKETS | Paper Trader</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d14"><title>CAVENTIS MARKETS | SMC Lab</title>
 <style>
-:root{--bg:#090d14;--panel:#111925;--panel2:#172231;--line:#263548;--text:#edf3fa;--muted:#94a4b8;--green:#27c58a;--red:#ff6577;--gold:#e8b85b;--blue:#69a9ff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0a101a,#080b11 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1050px;margin:auto;padding:22px 16px 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{font-weight:850;letter-spacing:.09em;font-size:17px}.sub{color:var(--muted);font-size:12px}.pill{border:1px solid #6b5527;color:var(--gold);padding:6px 10px;border-radius:99px;font-size:11px;font-weight:700}
-h1{font-size:clamp(24px,5vw,36px);margin:6px 0}.intro{color:var(--muted);max-width:680px;margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:linear-gradient(155deg,var(--panel),#0e1620);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}.metric-label{color:var(--muted);font-size:12px}.metric{font-size:23px;font-weight:750;margin-top:5px;overflow-wrap:anywhere}.positive{color:var(--green)}.negative{color:var(--red)}
-.section{margin-top:15px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.section-head h2{font-size:16px;margin:0}.muted{color:var(--muted)}.price{font-size:28px;font-weight:800}.tag{display:inline-block;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:750;background:#1d2b3b;color:var(--blue)}.controls{display:flex;gap:9px;flex-wrap:wrap}
-button,select{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:11px 14px;font:inherit}button{font-weight:700;cursor:pointer}button.primary{background:var(--green);color:#07150f;border-color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}
-.signal{display:flex;align-items:center;justify-content:space-between;gap:12px}.signal strong{font-size:20px}.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--gold)}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600} .table-scroll{overflow:auto}
-.notice{border:1px solid #665327;background:#211c11;color:#e8d6a9;padding:12px 14px;border-radius:12px;font-size:12px;margin-top:16px}
-footer{color:var(--muted);font-size:11px;margin-top:20px}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.metric{font-size:20px}.card{padding:13px}}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <header class="top"><div><div class="brand">CAVENTIS MARKETS</div><div class="sub">AUTOMATED PAPER-TRADING LAB</div></div><span class="pill">SIMULATION ONLY</span></header>
-  <h1>Trading dashboard</h1>
-  <p class="intro">A learning prototype that generates fictional market movements and simulated SMC-style signals. It does not connect to MT5, a broker, or live market prices.</p>
-  <section class="grid">
-    <div class="card"><div class="metric-label">Virtual balance</div><div class="metric" id="balance">$10,000.00</div></div>
-    <div class="card"><div class="metric-label">Open positions</div><div class="metric" id="openCount">0</div></div>
-    <div class="card"><div class="metric-label">Closed trades</div><div class="metric" id="closedCount">0</div></div>
-    <div class="card"><div class="metric-label">Simulated net P/L</div><div class="metric" id="net">$0.00</div></div>
-  </section>
-  <section class="card section">
-    <div class="section-head"><h2>Market simulator</h2><span class="tag">SYNTHETIC FEED</span></div>
-    <div class="metric-label">Simulated instrument</div>
-    <div class="signal"><div><div class="price" id="price">2350.00</div><div class="sub">XAUUSD · fictional price</div></div><div style="text-align:right"><div class="metric" id="move">+0.00</div><div class="sub">last simulated move</div></div></div>
-    <div class="section-head" style="margin-top:16px"><h2>Strategy signal</h2><span id="signalTag" class="tag">WAIT</span></div>
-    <div class="signal"><strong id="signalText" class="wait">WAIT — collecting simulated candles</strong><span class="muted" id="confidence">Confidence: —</span></div>
-    <p class="sub" id="reason">Signals are educational examples, not validated trading advice.</p>
-    <div class="controls" style="margin-top:14px">
-      <button class="primary" id="start">Start simulation</button>
-      <button id="stop" disabled>Pause</button>
-      <button id="reset">Reset demo</button>
-    </div>
-  </section>
-  <section class="grid section">
-    <div class="card"><div class="metric-label">Risk per simulated trade</div><div class="metric">1%</div><div class="sub">of virtual balance</div></div>
-    <div class="card"><div class="metric-label">Max open positions</div><div class="metric">1</div><div class="sub">simulator safety cap</div></div>
-    <div class="card"><div class="metric-label">Daily stop rule</div><div class="metric">−3%</div><div class="sub">virtual equity guardrail</div></div>
-    <div class="card"><div class="metric-label">Reward / risk</div><div class="metric">2 : 1</div><div class="sub">illustrative exit model</div></div>
-  </section>
-  <section class="card section">
-    <div class="section-head"><h2>Open position</h2><span class="tag">PAPER TRADE</span></div>
-    <div class="table-scroll"><table><thead><tr><th>Side</th><th>Entry</th><th>Stop</th><th>Target</th><th>Unrealised P/L</th></tr></thead><tbody id="openRows"><tr><td colspan="5" class="muted">No simulated position open.</td></tr></tbody></table></div>
-  </section>
-  <section class="card section">
-    <div class="section-head"><h2>Trade history</h2><span class="sub">Most recent first</span></div>
-    <div class="table-scroll"><table><thead><tr><th>Side</th><th>Entry</th><th>Exit</th><th>Result</th><th>Reason</th></tr></thead><tbody id="history"><tr><td colspan="5" class="muted">No trades yet. Start the simulation to generate paper trades.</td></tr></tbody></table></div>
-  </section>
-  <div class="notice"><b>Important:</b> This is a local educational simulator using synthetic prices. It cannot place, modify, or close real orders. Results are fictional and do not predict future market performance. Do not enter broker passwords or API keys here.</div>
-  <footer> CAVENTIS MARKETS · Prototype v0.1 · Runs locally in your browser · No account or broker connection</footer>
-</main>
-<script>
-(() => {
- const $=id=>document.getElementById(id);
- let balance=10000, startBalance=10000, price=2350, prev=2350, timer=null, candles=[], position=null, history=[], closed=0, net=0, dayStart=10000, dayLocked=false;
- const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
- function candle(){let o=price, delta=(Math.random()-.49)*3.2; price=Math.max(1800,price+delta); return {o,c:price,h:Math.max(o,price)+Math.random()*1.2,l:Math.min(o,price)-Math.random()*1.2};}
- function signal(){
-   if(candles.length<12)return {side:'WAIT',why:'Collecting enough simulated candles.',conf:'—'};
-   const a=candles.slice(-6), b=candles.slice(-12,-6);
-   const recentHigh=Math.max(...b.map(x=>x.h)), recentLow=Math.min(...b.map(x=>x.l));
-   const last=candles[candles.length-1], prevC=candles[candles.length-2];
-   const bullish=last.c>recentHigh && last.c>last.o && prevC.c>prevC.o;
-   const bearish=last.c<recentLow && last.c<last.o && prevC.c<prevC.o;
-   if(bullish)return {side:'BUY',why:'Illustrative bullish structure break above the recent synthetic range.',conf:'Demo signal'};
-   if(bearish)return {side:'SELL',why:'Illustrative bearish structure break below the recent synthetic range.',conf:'Demo signal'};
-   return {side:'WAIT',why:'No simulated structure break. Waiting for a clearer setup.',conf:'—'};
- }
- function open(side){
-   if(position||dayLocked)return;
-   const risk=balance*.01, distance=2.4, qty=risk/distance;
-   position={side,entry:price,stop:side==='BUY'?price-distance:price+distance,target:side==='BUY'?price+distance*2:price-distance*2,qty};
-   render();
- }
- function close(reason){
-   if(!position)return;
-   const p=position, move=p.side==='BUY'?price-p.entry:p.entry-price, pnl=move*p.qty;
-   balance+=pnl; net+=pnl; closed++;
-   history.unshift({side:p.side,entry:p.entry,exit:price,pnl,reason});
-   position=null;
-   if(balance-dayStart<=-dayStart*.03)dayLocked=true;
-   render();
- }
- function tick(){
-   prev=price; const c=candle(); candles.push(c); if(candles.length>80)candles.shift();
-   if(position){
-     if((position.side==='BUY'&&price<=position.stop)||(position.side==='SELL'&&price>=position.stop))close('Simulated stop');
-     else if((position.side==='BUY'&&price>=position.target)||(position.side==='SELL'&&price<=position.target))close('Simulated target');
-   }
-   const s=signal(); if(!position&&!dayLocked&&s.side!=='WAIT')open(s.side);
-   render(s);
- }
- function render(s=signal()){
-   $('balance').textContent=fmt(balance); $('openCount').textContent=position?1:0; $('closedCount').textContent=closed;
-   $('net').textContent=fmt(net); $('net').className='metric '+(net>=0?'positive':'negative');
-   $('price').textContent=price.toFixed(2); const d=price-prev; $('move').textContent=(d>=0?'+':'')+d.toFixed(2); $('move').className='metric '+(d>=0?'positive':'negative');
-   $('signalTag').textContent=s.side; $('signalText').textContent=s.side+(s.side==='WAIT'?' — no setup':' — simulated signal');
-   $('signalText').className=s.side==='BUY'?'buy':s.side==='SELL'?'sell':'wait'; $('confidence').textContent=s.conf; $('reason').textContent=s.why+(dayLocked?' Daily virtual loss limit reached; new entries paused.':'');
-   $('openRows').innerHTML=position?`<tr><td class="${position.side==='BUY'?'buy':'sell'}">${position.side}</td><td>${position.entry.toFixed(2)}</td><td>${position.stop.toFixed(2)}</td><td>${position.target.toFixed(2)}</td><td>${fmt((position.side==='BUY'?price-position.entry:position.entry-price)*position.qty)}</td></tr>`:'<tr><td colspan="5" class="muted">No simulated position open.</td></tr>';
-   $('history').innerHTML=history.length?history.slice(0,15).map(t=>`<tr><td class="${t.side==='BUY'?'buy':'sell'}">${t.side}</td><td>${t.entry.toFixed(2)}</td><td>${t.exit.toFixed(2)}</td><td class="${t.pnl>=0?'positive':'negative'}">${fmt(t.pnl)}</td><td>${t.reason}</td></tr>`).join(''):'<tr><td colspan="5" class="muted">No trades yet.</td></tr>';
- }
- $('start').onclick=()=>{if(timer)return; timer=setInterval(tick,1300);$('start').disabled=true;$('stop').disabled=false;};
- $('stop').onclick=()=>{clearInterval(timer);timer=null;$('start').disabled=false;$('stop').disabled=true;};
- $('reset').onclick=()=>{clearInterval(timer);timer=null;balance=startBalance;price=2350;prev=2350;candles=[];position=null;history=[];closed=0;net=0;dayStart=balance;dayLocked=false;$('start').disabled=false;$('stop').disabled=true;render({side:'WAIT',why:'Demo reset. Start to generate synthetic candles.',conf:'—'});};
- render({side:'WAIT',why:'Press Start simulation to begin.',conf:'—'});
+:root{--bg:#090d14;--p:#111a26;--p2:#172435;--line:#29394d;--txt:#edf3fa;--muted:#92a4b9;--green:#27c58a;--red:#ff6577;--gold:#e8b85b;--blue:#75adff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142033 0,#090d14 52%);color:var(--txt);font:14px/1.45 system-ui,Segoe UI,sans-serif}.wrap{max-width:1050px;margin:auto;padding:20px 15px 42px}.top,.head,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;letter-spacing:.1em}.sub,.muted{color:var(--muted);font-size:12px}.pill,.tag{border:1px solid #65532b;color:var(--gold);border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800}.tag{border-color:#315174;color:var(--blue);border-radius:7px}h1{font-size:clamp(25px,5vw,35px);margin:17px 0 3px}.intro{color:var(--muted);max-width:720px;margin:0 0 17px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.card{background:linear-gradient(150deg,var(--p),#0e1620);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.label{font-size:11px;color:var(--muted)}.value{font-size:22px;font-weight:800;margin-top:4px}.section{margin-top:13px}.head{margin-bottom:10px}.head h2{font-size:15px;margin:0}.price{font-size:29px;font-weight:850}.controls{display:flex;gap:8px;flex-wrap:wrap}button,select{background:var(--p2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 13px;font:inherit}button{font-weight:750}button.primary{background:var(--green);border-color:var(--green);color:#06150f}button:disabled{opacity:.45}.good{color:var(--green)}.bad{color:var(--red)}.wait{color:var(--gold)}.tfgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tf{background:#0d1520;border:1px solid var(--line);border-radius:10px;padding:10px}.tf b{display:block;font-size:13px;margin:4px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:10px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--muted)}.notice{margin-top:14px;padding:12px;border:1px solid #665327;background:#211c11;border-radius:11px;color:#e8d6a9;font-size:12px}footer{color:var(--muted);font-size:11px;margin-top:18px}@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.tfgrid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main class="wrap">
+<header class="top"><div><div class="brand">CAVENTIS MARKETS</div><div class="sub">SMART MONEY CONCEPTS · PAPER LAB</div></div><span class="pill">SIMULATION ONLY</span></header>
+<h1>SMC trading terminal</h1><p class="intro">Version 0.2 adds a multi-timeframe teaching view and transparent setup checks. All candles and prices are generated locally; this is not live market data.</p>
+<div class="grid">
+<div class="card"><div class="label">Virtual balance</div><div class="value" id="balance">$10,000.00</div></div>
+<div class="card"><div class="label">Open paper positions</div><div class="value" id="openCount">0</div></div>
+<div class="card"><div class="label">Closed paper trades</div><div class="value" id="closed">0</div></div>
+<div class="card"><div class="label">Net simulated P/L</div><div class="value" id="net">$0.00</div></div>
+</div>
+<section class="card section"><div class="head"><h2>Market feed</h2><span class="tag">SYNTHETIC XAUUSD</span></div><div class="line"><div><div class="price" id="price">2350.00</div><div class="sub">Fictional price · no broker connection</div></div><div style="text-align:right"><div class="value" id="change">0.00</div><div class="sub">last candle change</div></div></div><div class="controls" style="margin-top:14px"><button class="primary" id="start">Start simulation</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div></section>
+<section class="card section"><div class="head"><h2>Multi-timeframe bias</h2><span class="tag">DERIVED FROM SIMULATED CANDLES</span></div><div class="tfgrid" id="bias"><div class="tf">1D<b class="wait">WAIT</b><span class="sub">Building sample</span></div><div class="tf">4H<b class="wait">WAIT</b><span class="sub">Building sample</span></div><div class="tf">1H<b class="wait">WAIT</b><span class="sub">Building sample</span></div><div class="tf">15M<b class="wait">WAIT</b><span class="sub">Building sample</span></div></div></section>
+<section class="card section"><div class="head"><h2>SMC setup checks</h2><span class="tag">EDUCATIONAL RULESET</span></div><div id="checks" class="sub">Start the simulation to build the candle sample.</div><div class="line" style="margin-top:12px"><b id="signal" class="wait">WAIT — no setup</b><span class="sub" id="reason">Awaiting synthetic candles</span></div></section>
+<section class="grid section">
+<div class="card"><div class="label">Risk model</div><div class="value">1%</div><div class="sub">virtual balance per trade</div></div>
+<div class="card"><div class="label">Max positions</div><div class="value">1</div><div class="sub">paper-trading limit</div></div>
+<div class="card"><div class="label">Daily loss guard</div><div class="value">3%</div><div class="sub">virtual equity threshold</div></div>
+<div class="card"><div class="label">Target model</div><div class="value">2R</div><div class="sub">illustrative reward/risk</div></div>
+</section>
+<section class="card section"><div class="head"><h2>Open paper position</h2><span class="tag">SIMULATED</span></div><div class="tablewrap"><table><thead><tr><th>Side</th><th>Entry</th><th>Stop</th><th>Target</th><th>Floating P/L</th></tr></thead><tbody id="position"><tr><td colspan="5" class="muted">No open paper position.</td></tr></tbody></table></div></section>
+<section class="card section"><div class="head"><h2>Trade history</h2><span class="sub">Latest first</span></div><div class="tablewrap"><table><thead><tr><th>Side</th><th>Entry</th><th>Exit</th><th>P/L</th><th>Exit reason</th></tr></thead><tbody id="history"><tr><td colspan="5" class="muted">No paper trades yet.</td></tr></tbody></table></div></section>
+<div class="notice"><b>Safety and scope:</b> This is a local educational paper-trading demo only. It cannot connect to MT5, fetch live prices, or place, modify, or close broker orders. Its SMC checks are simplified examples, not a validated strategy. Synthetic backtest-like outcomes do not predict real trading results. Never enter broker passwords or API keys.</div>
+<footer>CAVENTIS MARKETS · v0.2 · Mobile web prototype</footer>
+</main><script>
+(()=>{const $=id=>document.getElementById(id),fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let price=2350,prev=2350,balance=10000,net=0,closed=0,candles=[],position=null,history=[],timer=null,locked=false;
+function makeCandle(){let o=price,move=(Math.random()-.495)*3.5;price=Math.max(1800,price+move);return{o,c:price,h:Math.max(o,price)+Math.random(),l:Math.min(o,price)-Math.random()}}
+function aggregate(n){let out=[];for(let i=0;i+n<=candles.length;i+=n){let a=candles.slice(i,i+n);out.push({o:a[0].o,c:a[a.length-1].c,h:Math.max(...a.map(x=>x.h)),l:Math.min(...a.map(x=>x.l))})}return out}
+function bias(data){if(data.length<5)return 'WAIT';let x=data.slice(-5),up=x[4].c>x[0].o&&x[4].c>x[2].h,down=x[4].c<x[0].o&&x[4].c<x[2].l;return up?'BULLISH':down?'BEARISH':'RANGE'}
+function evaluate(){let recent=candles.slice(-12),prior=candles.slice(-24,-12);if(prior.length<12)return{side:'WAIT',why:'Collecting candle history',items:['Structure: insufficient sample','Liquidity: insufficient sample','FVG: insufficient sample']};
+let hi=Math.max(...prior.map(x=>x.h)),lo=Math.min(...prior.map(x=>x.l)),last=recent[recent.length-1],before=recent[recent.length-2];
+let sweepLow=last.l<lo&&last.c>lo,sweepHigh=last.h>hi&&last.c<hi;
+let bullBreak=last.c>hi&&last.c>last.o,bearBreak=last.c<lo&&last.c<last.o;
+let fvgUp=recent.length>=3&&recent[recent.length-1].l>recent[recent.length-3].h;
+let fvgDown=recent.length>=3&&recent[recent.length-1].h<recent[recent.length-3].l;
+let d=bias(aggregate(96)),h4=bias(aggregate(16)),h1=bias(aggregate(4)),m15=bias(candles);
+let long=(bullBreak||sweepLow)&&d!=='BEARISH'&&h4!=='BEARISH'&&(fvgUp||sweepLow);
+let short=(bearBreak||sweepHigh)&&d!=='BULLISH'&&h4!=='BULLISH'&&(fvgDown||sweepHigh);
+let items=[`Structure break: ${bullBreak?'bullish':bearBreak?'bearish':'not detected'}`,`Liquidity sweep: ${sweepLow?'sell-side sweep':sweepHigh?'buy-side sweep':'not detected'}`,`FVG proxy: ${fvgUp?'bullish gap':fvgDown?'bearish gap':'not detected'}`];
+return{side:long?'BUY':short?'SELL':'WAIT',why:long?'Bullish demo conditions aligned':short?'Bearish demo conditions aligned':'No complete demo confluence',items,biases:[d,h4,h1,m15]}}
+function open(side){if(position||locked)return;let dist=2.5,risk=balance*.01,qty=risk/dist;position={side,entry:price,stop:side==='BUY'?price-dist:price+dist,target:side==='BUY'?price+dist*2:price-dist*2,qty}}
+function close(why){let p=position;if(!p)return;let pnl=(p.side==='BUY'?price-p.entry:p.entry-price)*p.qty;balance+=pnl;net+=pnl;closed++;history.unshift({...p,exit:price,pnl,why});position=null;if(net<=-300)locked=true}
+function render(){let e=evaluate();$('balance').textContent=fmt(balance);$('openCount').textContent=position?1:0;$('closed').textContent=closed;$('net').textContent=fmt(net);$('net').className='value '+(net>=0?'good':'bad');$('price').textContent=price.toFixed(2);let ch=price-prev;$('change').textContent=(ch>=0?'+':'')+ch.toFixed(2);$('change').className='value '+(ch>=0?'good':'bad');
+let names=['1D','4H','1H','15M'];$('bias').innerHTML=names.map((n,i)=>{let v=e.biases?e.biases[i]:'WAIT';return `<div class="tf">${n}<b class="${v==='BULLISH'?'good':v==='BEARISH'?'bad':'wait'}">${v}</b><span class="sub">Synthetic structure</span></div>`}).join('');
+$('checks').innerHTML=e.items.map(x=>`<div style="padding:5px 0;border-bottom:1px solid #29394d">${x}</div>`).join('');$('signal').textContent=e.side==='WAIT'?'WAIT — no setup':e.side+' — paper signal';$('signal').className=e.side==='BUY'?'good':e.side==='SELL'?'bad':'wait';$('reason').textContent=e.why+(locked?' · daily demo stop reached':'');
+$('position').innerHTML=position?`<tr><td class="${position.side==='BUY'?'good':'bad'}">${position.side}</td><td>${position.entry.toFixed(2)}</td><td>${position.stop.toFixed(2)}</td><td>${position.target.toFixed(2)}</td><td>${fmt((position.side==='BUY'?price-position.entry:position.entry-price)*position.qty)}</td></tr>`:'<tr><td colspan="5" class="muted">No open paper position.</td></tr>';
+$('history').innerHTML=history.length?history.slice(0,20).map(t=>`<tr><td>${t.side}</td><td>${t.entry.toFixed(2)}</td><td>${t.exit.toFixed(2)}</td><td class="${t.pnl>=0?'good':'bad'}">${fmt(t.pnl)}</td><td>${t.why}</td></tr>`).join(''):'<tr><td colspan="5" class="muted">No paper trades yet.</td></tr>'}
+function tick(){prev=price;candles.push(makeCandle());if(candles.length>600)candles.shift();if(position){if((position.side==='BUY'&&price<=position.stop)||(position.side==='SELL'&&price>=position.stop))close('Stop model');else if((position.side==='BUY'&&price>=position.target)||(position.side==='SELL'&&price<=position.target))close('Target model')}
+let e=evaluate();if(!position&&!locked&&e.side!=='WAIT')open(e.side);render()}
+$('start').onclick=()=>{if(timer)return;timer=setInterval(tick,1400);$('start').disabled=true;$('pause').disabled=false};$('pause').onclick=()=>{clearInterval(timer);timer=null;$('start').disabled=false;$('pause').disabled=true};$('reset').onclick=()=>{clearInterval(timer);timer=null;price=prev=2350;balance=10000;net=closed=0;candles=[];position=null;history=[];locked=false;$('start').disabled=false;$('pause').disabled=true;render()};render();
 })();
-</script>
-</body></html>
+</script></body></html>
